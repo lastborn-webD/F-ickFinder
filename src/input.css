@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+/* ── KEYFRAMES ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes shimmer {
+  0%   { background-position: -800px 0; }
+  100% { background-position:  800px 0; }
+}
+@keyframes floatOrb {
+  0%, 100% { transform: translateY(0px)   scale(1);    }
+  50%       { transform: translateY(-24px) scale(1.05); }
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.92) translateY(24px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0);    }
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+@keyframes pulseDot {
+  0%, 100% { opacity: 1;    transform: scale(1);    }
+  50%       { opacity: 0.4; transform: scale(0.85); }
+}
+@keyframes spinSlow {
+  from { transform: rotate(0deg);   }
+  to   { transform: rotate(360deg); }
+}
+@keyframes bounceSoft {
+  0%, 100% { transform: translateY(0);   }
+  50%       { transform: translateY(-9px); }
+}
+@keyframes heroFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes ribbonSlide {
+  from { opacity: 0; transform: translateX(-18px); }
+  to   { opacity: 1; transform: translateX(0);     }
+}
+
+/* ── ANIMATION CLASSES ── */
+.anim-fade-up    { animation: fadeUp     0.55s ease both; }
+.anim-fade-in    { animation: fadeIn     0.4s  ease both; }
+.anim-modal-in   { animation: modalIn   0.42s cubic-bezier(.22,.68,0,1.18) both; }
+.anim-toast-in   { animation: toastIn   0.35s ease both; }
+.anim-pulse-dot  { animation: pulseDot  1.9s  ease-in-out infinite; }
+.anim-spin-slow  { animation: spinSlow  16s   linear infinite; }
+.anim-bounce     { animation: bounceSoft 2.2s ease-in-out infinite; }
+.anim-orb-1      { animation: floatOrb  7s   ease-in-out infinite; }
+.anim-orb-2      { animation: floatOrb  9s   ease-in-out 2.5s infinite; }
+.anim-orb-3      { animation: floatOrb  11s  ease-in-out 1.2s infinite; }
+.anim-ribbon     { animation: ribbonSlide 0.5s ease both; }
+
+/* ── SHIMMER SKELETON ── */
+.shimmer {
+  background: linear-gradient(90deg, #3d1e28 25%, #5c2d3a 50%, #3d1e28 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.6s infinite linear;
+}
+html.light .shimmer {
+  background: linear-gradient(90deg, #f5dde8 25%, #f0c8d8 50%, #f5dde8 75%);
+  background-size: 800px 100%;
+}
+
+/* ── GLASS ── */
+.glass { backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+
+/* ── SCROLL ROW ── */
+.scroll-row { overflow-x: auto; scroll-behavior: smooth; scroll-snap-type: x proximity; }
+.scroll-row::-webkit-scrollbar { height: 3px; }
+.scroll-row::-webkit-scrollbar-track { background: transparent; }
+.scroll-row::-webkit-scrollbar-thumb { background: #99627A; border-radius: 99px; }
